@@ -22,7 +22,7 @@ used to facilitate a platform to learn in valuable collaborative way that should
 
 ### Package the app using Maven
 
-[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#required-depandancies)
+[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki#required-depandancies)
 
 
 If you have all the dependancies, then you just need to **clean** and **build the UI** and transpile all typescript and sass run the command:
@@ -46,7 +46,7 @@ The jar file **syntactic-library-x.x.x.jar** should be created in the **target**
 
 If you need to install and get started with docker follow this instruction: [Getting started with docker](https://docs.docker.com/)
 
-To **package** and build the **docker image**, [check if you have all the dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#to-package-the-app-you-will-need), if you have run the commands:
+To **package** and build the **docker image**, [check if you have all the dependancies](https://github.com/benhallouk/syntactic-library/wiki#to-package-the-app-you-will-need), if you have run the commands:
 
 ```sh
 mvn clean
@@ -105,7 +105,7 @@ docker rm xxxxxxxx
 
 ### Code Coverage Submission
 
-[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#required-depandancies)
+[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki#required-depandancies)
 
 To  **submit the coverage** to [coveralls](https://coveralls.io), you will need a **repo token value**, we provide the token to our key contributors only, if you have it run the command bellow for submession and ensure your put the right **token**:
 
@@ -115,7 +115,7 @@ mvn -DrepoToken=repoTokenValue clean cobertura:cobertura coveralls:report
 
 ### Deployment to Heroku
 
-[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#required-depandancies)
+[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki#required-depandancies)
 
 You will need:
 - [Heroku Toolbelt](https://toolbelt.heroku.com)
