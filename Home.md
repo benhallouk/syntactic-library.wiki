@@ -133,4 +133,5 @@ Now you are ready to deploy, just run the command bellow with the right **versio
 heroku deploy:jar --jar target/syntactic-library-x.x.x.jar --app syntactic-library
 ```
 
+[Read more about cloud deployment for spring boot](http://docs.spring.io/spring-boot/docs/current/reference/html/cloud-deployment.html)
 
