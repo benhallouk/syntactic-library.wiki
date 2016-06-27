@@ -5,14 +5,27 @@ used to facilitate a platform to learn in valuable collaborative way that should
 
 # Knowledge Base
 
-### Package the app using Maven
-##### To package the app you will need:
+- [Package the app using maven](https://github.com/benhallouk/syntactic-library/wiki#package-the-app-using-maven)
+- [Building and using docker image](https://github.com/benhallouk/syntactic-library/wiki/Home/_edit#building-docker-image)
+- [Code coverage submission](https://github.com/benhallouk/syntactic-library/wiki#code-coverage-submission)
+- [Deployment to Heroku](https://github.com/benhallouk/syntactic-library/wiki#deployment-to-heroku)
+
+
+***
+
+
+### Required depandancies:
 
 - [Maven](https://maven.apache.org/install.html)
 - [Node](https://nodejs.org/en/)
 - [Install the UI dependencies](https://github.com/benhallouk/syntactic-library#install-node-and-angular-dependencies)
 
-If you have all above, then you just need to **clean** and **build the UI** and transpile all typescript and sass run the command:
+### Package the app using Maven
+
+[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#required-depandancies)
+
+
+If you have all the dependancies, then you just need to **clean** and **build the UI** and transpile all typescript and sass run the command:
 
 ```sh
 mvn clean
@@ -29,28 +42,9 @@ mvn package
 
 The jar file **syntactic-library-x.x.x.jar** should be created in the **target** folder
 
-### Troubleshooting Docker
+### Building Docker Image
 
 If you need to install and get started with docker follow this instruction: [Getting started with docker](https://docs.docker.com/)
-
-To set the machine **enviroment** run the following commands:
-
-```sh
-docker-machine env default
-```
-
-To get the **IP** of the docker machine
-
-```sh
-docker-machine ip default
-```
-
-To **restart** the docker machine, run the following commands:
-
-```sh
-docker-machine stop default
-docker-machine start default
-```
 
 To **package** and build the **docker image**, [check if you have all the dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#to-package-the-app-you-will-need), if you have run the commands:
 
@@ -64,9 +58,54 @@ mvn package docker:build
 
 This commands will ensure that you start with a **clean** build, then the **UI will be built** and finnally the app will be **packaged** and **docker image** will be built in the location springio/syntactic-library
 
+To run the application in a **docker container** build from the image use the following command
+
+```
+docker run -p xxxx:8181 -t springio/syntactic-library
+```
+
+To get the docker machine **IP** (will be needed to request the app), run the command
+
+```sh
+docker-machine ip default
+```
+
+If everything run succesfully open the **browser** using the **machine IP** and the given **port**
+
+If you run into build failliure you may need to set the machine **enviroment**, run the following commands:
+
+```sh
+docker-machine env default
+```
+
+If this did not help try to **restart** the docker machine, run the following commands:
+
+```sh
+docker-machine stop default
+docker-machine start default
+```
+
+To check the list of up and running docker **containers**, run the command:
+
+```sh
+docker ps
+```
+
+To stop a docker container, run the command while **'xxxxxxxx'** is the container id:
+
+```sh
+docker stop xxxxxxxx
+```
+
+To remove a docker container, run the command while **'xxxxxxxx'** is the container id:
+
+```sh
+docker rm xxxxxxxx
+```
+
 ### Code Coverage Submission
 
-[First check if you have all the dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#to-package-the-app-you-will-need)
+[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#required-depandancies)
 
 To  **submit the coverage** to [coveralls](https://coveralls.io), you will need a **repo token value**, we provide the token to our key contributors only, if you have it run the command bellow for submession and ensure your put the right **token**:
 
@@ -75,6 +114,8 @@ mvn -DrepoToken=repoTokenValue clean cobertura:cobertura coveralls:report
 ``` 
 
 ### Deployment to Heroku
+
+[First check if you have all the required dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#required-depandancies)
 
 You will need:
 - [Heroku Toolbelt](https://toolbelt.heroku.com)
