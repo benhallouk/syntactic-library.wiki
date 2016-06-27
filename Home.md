@@ -5,11 +5,91 @@ used to facilitate a platform to learn in valuable collaborative way that should
 
 # Knowledge Base
 
+### Package the app using Maven
+##### To package the app you will need:
 
-- Maven
-- Docker
-- Coveralls
-- Heroku
+- [Maven](https://maven.apache.org/install.html)
+- [Node](https://nodejs.org/en/)
+- [Install the UI dependencies](https://github.com/benhallouk/syntactic-library#install-node-and-angular-dependencies)
 
+If you have all above, then you just need to **clean** and **build the UI** and transpile all typescript and sass run the command:
+
+```sh
+mvn clean
+cd src\main\resources\UI
+npm run build
+```
+
+Then you can run maven commands from the **root** to package the application
+
+```sh
+cd ..\..\..\..
+mvn package
+```
+
+The jar file **syntactic-library-x.x.x.jar** should be created in the **target** folder
+
+### Troubleshooting Docker
+
+If you need to install and get started with docker follow this instruction: [Getting started with docker](https://docs.docker.com/)
+
+To set the machine **enviroment** run the following commands:
+
+```sh
+docker-machine env default
+```
+
+To get the **IP** of the docker machine
+
+```sh
+docker-machine ip default
+```
+
+To **restart** the docker machine, run the following commands:
+
+```sh
+docker-machine stop default
+docker-machine start default
+```
+
+To **package** and build the **docker image**, [check if you have all the dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#to-package-the-app-you-will-need), if you have run the commands:
+
+```sh
+mvn clean
+cd src\main\resources\UI
+npm run build
+cd ..\..\..\..
+mvn package docker:build
+```
+
+This commands will ensure that you start with a **clean** build, then the **UI will be built** and finnally the app will be **packaged** and **docker image** will be built in the location springio/syntactic-library
+
+### Code Coverage Submission
+
+[First check if you have all the dependancies](https://github.com/benhallouk/syntactic-library/wiki/Home#to-package-the-app-you-will-need)
+
+To  **submit the coverage** to [coveralls](https://coveralls.io), you will need a **repo token value**, we provide the token to our key contributors only, if you have it run the command bellow for submession and ensure your put the right **token**:
+
+```sh
+mvn -DrepoToken=repoTokenValue clean cobertura:cobertura coveralls:report 
+``` 
+
+### Deployment to Heroku
+
+You will need:
+- [Heroku Toolbelt](https://toolbelt.heroku.com)
+- [To be authenticated](https://devcenter.heroku.com/articles/authentication)
+
+To deploy **manually** the packaged jar file to [Heroku](https://www.heroku.com/), first you need to install the **deploy plugin** with following commands:
+
+```sh
+heroku plugins:install https://github.com/heroku/heroku-deploy
+```
+
+Now you are ready to deploy, just run the command bellow with the right **version**:
+
+```sh
+heroku deploy:jar --jar target/syntactic-library-x.x.x.jar --app syntactic-library
+```
 
 
