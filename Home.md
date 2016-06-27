@@ -6,7 +6,7 @@ used to facilitate a platform to learn in valuable collaborative way that should
 # Knowledge Base
 
 - [Package the app using maven](https://github.com/benhallouk/syntactic-library/wiki#package-the-app-using-maven)
-- [Building and using docker image](https://github.com/benhallouk/syntactic-library/wiki/Home/_edit#building-docker-image)
+- [Building and using docker image](https://github.com/benhallouk/syntactic-library/wiki#building-docker-image)
 - [Code coverage submission](https://github.com/benhallouk/syntactic-library/wiki#code-coverage-submission)
 - [Deployment to Heroku](https://github.com/benhallouk/syntactic-library/wiki#deployment-to-heroku)
 
