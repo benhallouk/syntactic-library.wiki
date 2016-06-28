@@ -9,6 +9,7 @@ used to facilitate a platform to learn in valuable collaborative way that should
 - [Building and using docker image](https://github.com/benhallouk/syntactic-library/wiki#building-docker-image)
 - [Code coverage submission](https://github.com/benhallouk/syntactic-library/wiki#code-coverage-submission)
 - [Deployment to Heroku](https://github.com/benhallouk/syntactic-library/wiki#deployment-to-heroku)
+- [Deployment to Openshift](https://github.com/benhallouk/syntactic-library/wiki#deployment-to-openshift)
 
 
 ***
@@ -135,3 +136,52 @@ heroku deploy:jar --jar target/syntactic-library-x.x.x.jar --app syntactic-libra
 
 [Read more about cloud deployment for spring boot](http://docs.spring.io/spring-boot/docs/current/reference/html/cloud-deployment.html)
 
+### Deployment to Openshift
+
+You will need:
+- [Openshift Client Tool rhc](https://developers.openshift.com/getting-started/index.html)
+- [To have an account](https://www.openshift.com/app/account/new)
+
+**Step 1**: Create DIY application
+
+To create the syntactic-library application using client tools, type the following command:
+
+    rhc app create syntactic diy-0.1
+
+This command creates an application *syntactic* using *DIY* cartridge and clones the repository to *syntactic* directory.
+
+**Step 2**: Add PostgreSQL cartridge to application
+
+The application we are creating will use h2 database but if you wish to use PostgreSQL database, you need to add the appropriate cartridge to the application using this command:
+
+	rhc cartridge add postgresql-9.2 --app syntactic
+
+After creating the cartridge, it is possible to check its status with the following command:
+
+    rhc cartridge status postgresql-9.2 --app syntactic
+
+**Step 3**: Delete the default template application source code, this files are not use and can be freely removed:
+
+    git rm -rf .openshift README.md diy misc
+
+Commit your changes:
+
+    git commit -am "Removed template application source code"
+
+**Step 4**: Pull Source code from syntactic library repo GitHub
+
+    git remote add upstream https://github.com/benhallouk/syntactic-library.git
+    git pull -s recursive -X theirs upstream master
+
+**Step 5**: Push changes
+
+The code is ready to be pushed:
+
+	git push
+
+The initial deployment (build and application startup) will take some time (up to several minutes). Subsequent deployments are a bit faster, although starting Spring Boot application may take even more than 2 minutes on small Gear:
+
+	Tomcat started on port(s): 8181/http
+	Started Application in XXX.XX seconds
+
+You can now browse to: http://syntactic-{namespace}.rhcloud.com and you should see the application
