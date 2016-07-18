@@ -65,6 +65,12 @@ To run the application in a **docker container** build from the image use the fo
 docker run -p xxxx:8181 -t springio/syntactic-library
 ```
 
+If you already package the application and want to build the image **manually** without using the docker plugin of maven, run the following command
+
+```sh
+docker build -t springio/syntactic-library .
+```
+
 To get the docker machine **IP** (will be needed to request the app), run the command
 
 ```sh
